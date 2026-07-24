@@ -1,0 +1,271 @@
+# Dofus Retro Glossary
+
+## Project Purpose
+
+This project aims to create a lightweight companion app for **Dofus Retro**, maintained by Ankama, focused on helping new and returning players understand game information that is currently scattered across the game, official pages, community databases, forums, and manual knowledge.
+
+The app should centralize organized information about:
+
+- items and equipment;
+- resources;
+- monsters;
+- drops;
+- recipes;
+- pets;
+- missions and useful progression information;
+- character builds and item rules.
+
+The goal is not to modify the Dofus Retro client or access Ankama's private server database. The project must be built as an external helper tool using legal, public, documented, or manually verified data sources.
+
+## Data Policy
+
+The project must not depend on direct access to Ankama's real production database, server memory, packets, private APIs, or game-client modification.
+
+Allowed data sources:
+
+- official Ankama and Dofus Retro pages when available;
+- public encyclopedia pages;
+- community databases and APIs used only as reference or cross-checking;
+- manual in-game verification;
+- user-submitted corrections with source tracking.
+
+Every imported data snapshot should keep:
+
+- source name;
+- source URL or origin;
+- collection date;
+- game version when known;
+- confidence level;
+- manual verification status.
+
+This keeps the project maintainable and reduces the risk of spreading wrong information.
+
+## Product Scope
+
+### Glossary
+
+The glossary should organize game objects as structured information, not just text pages.
+
+Minimum searchable entities:
+
+- equipment;
+- weapons;
+- resources;
+- consumables;
+- pets;
+- sets;
+- profession resources.
+
+Each object should support, when available:
+
+- name;
+- type;
+- level;
+- description;
+- image;
+- effects or characteristics;
+- conditions;
+- recipe;
+- drop source;
+- related monsters;
+- related maps or zones;
+- profession source;
+- notes and source references.
+
+Images are important because Dofus players recognize many objects visually. The app should store a stable image URL or local cached asset for each item, resource, and monster whenever legally available.
+
+### Bestiary
+
+The bestiary should represent monsters differently from items because monsters have behavior and combat information.
+
+Monster information should support:
+
+- name;
+- family;
+- level or level range;
+- image;
+- zones or locations;
+- characteristics;
+- resistances;
+- spells or attacks;
+- drops;
+- drop rates when known;
+- special notes;
+- source references.
+
+Monster grades or variations should be modeled explicitly when they change level, stats, drops, or behavior.
+
+### Build Calculator
+
+The build calculator should come after the glossary and bestiary data model is stable.
+
+It should eventually calculate:
+
+- character class;
+- level;
+- base characteristics;
+- scrolled characteristics;
+- spell levels;
+- equipment slots;
+- set bonuses;
+- item conditions;
+- AP, MP, range, critical hits, damage, resistances, prospecting, wisdom, and other derived stats.
+
+The calculator must respect the real Dofus Retro rules for items and characters. If a rule is unknown, it should be marked as unverified instead of guessed silently.
+
+## Technical Direction
+
+The app should be light and run on Windows.
+
+Recommended stack:
+
+- **Tauri** for a lightweight Windows desktop app;
+- **TypeScript** for shared domain models and validation;
+- **React + Vite** for the user interface;
+- **SQLite** for local structured data;
+- **JSON import snapshots** for raw source data before normalization;
+- **local asset cache** for item, resource, and monster images when allowed.
+
+This stack keeps the app small compared with heavier desktop stacks, supports Windows packaging, and still allows the UI to grow into a rich searchable encyclopedia.
+
+The project should remain usable as a local desktop app first. A hosted web version can be considered later, but it should not be required for the first useful version.
+
+## Architecture Principles
+
+The project should be organized to grow without turning every new feature into a rewrite.
+
+Core principles:
+
+- separate raw imported data from normalized application data;
+- keep domain models independent from UI components;
+- keep feature modules isolated;
+- track sources and verification status for each relevant record;
+- prefer explicit relationships over duplicated text;
+- avoid scraping or importing data without clear source boundaries;
+- build the glossary and bestiary before the build calculator.
+
+Suggested structure:
+
+```text
+src/
+  app/                    App shell, routing, layout
+  domain/                 Game domain models and rules
+    items/
+    monsters/
+    builds/
+    sources/
+  features/               User-facing modules
+    glossary/
+    bestiary/
+    build-calculator/
+  data/                   Normalized local data access
+  components/             Shared UI components
+  assets/                 Local images and static assets
+
+scripts/
+  import/                 Source-specific import scripts
+  normalize/              Data cleanup and mapping scripts
+  validate/               Data quality checks
+
+docs/
+  data-sources.md         Accepted data sources and rules
+  domain-model.md         Entity definitions and relationships
+  roadmap.md              Planned phases and scope decisions
+```
+
+## Data Model Direction
+
+The system should treat game information as connected objects.
+
+Important relationships:
+
+- item belongs to item type;
+- resource belongs to resource type;
+- item may require resources through a recipe;
+- monster may drop resources or items;
+- monster may appear in zones;
+- equipment may belong to a set;
+- set may give bonuses based on equipped item count;
+- character build equips items;
+- equipped items modify derived character stats;
+- item conditions determine whether a build is valid.
+
+This object-based model is necessary for search, filters, bestiary links, recipes, and build calculations.
+
+## Minimum Viable Product
+
+The first useful version should focus on:
+
+1. searchable glossary for items and resources;
+2. item/resource pages with image, type, level, effects, recipe, and source references;
+3. searchable bestiary with monster image, level, zones, drops, and characteristics;
+4. normalized local database;
+5. clear source tracking and manual verification status.
+
+The build calculator can be introduced after item, set, and character rule data are reliable.
+
+## Acceptable Technical Debt
+
+The following can wait until the core data is stable:
+
+- full build calculator;
+- advanced map relationships;
+- complete mission tracking;
+- price or market data;
+- automated update pipeline;
+- multi-language support.
+
+## Non-Acceptable Technical Debt
+
+The project should not move forward without:
+
+- clear item and resource grouping by type;
+- searchable properties such as name, level, type, effects, conditions, recipe, and source;
+- bestiary records linked to drops when known;
+- source tracking for imported or manually entered data;
+- a structure that separates domain, data, and UI;
+- a Windows-friendly lightweight runtime.
+
+## Roadmap
+
+### Phase 1 - Project Foundation
+
+- Define domain models for items, resources, monsters, drops, recipes, sets, and sources.
+- Define SQLite schema.
+- Create initial UI shell.
+- Import a small verified dataset manually.
+- Show item/resource/monster cards with images.
+
+### Phase 2 - Glossary
+
+- Add search and filters.
+- Add item detail pages.
+- Add resource detail pages.
+- Add recipes and related objects.
+- Add data validation scripts.
+
+### Phase 3 - Bestiary
+
+- Add monster pages.
+- Add monster families and zones.
+- Add drops and drop confidence.
+- Link monsters to resources and items.
+
+### Phase 4 - Build Calculator
+
+- Add character classes and stat rules.
+- Add equipment slots.
+- Add set bonuses.
+- Add item condition validation.
+- Add derived stat calculation.
+
+### Phase 5 - Community Maintenance
+
+- Add correction workflow.
+- Add source review process.
+- Add versioned data updates.
+- Add export/import for data snapshots.
+
+## Guiding Rule
+
+When information is uncertain, the app should say it is uncertain. A smaller verified database is better than a large unreliable one.

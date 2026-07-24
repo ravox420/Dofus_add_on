@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "es2022"],
+    "strict": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "types": ["./stubs/node-globals.d.ts"]
+  },
+  "imports": {
+    "react": "./stubs/react.d.ts",
+    "react/jsx-runtime": "./stubs/react-jsx-runtime.d.ts",
+    "react-dom/client": "./stubs/react-dom-client.d.ts",
+    "@tauri-apps/plugin-sql": "./stubs/tauri-plugin-sql.d.ts",
+    "vite": "./stubs/vite.d.ts",
+    "@vitejs/plugin-react": "./stubs/vite-react.d.ts"
+  }
+}

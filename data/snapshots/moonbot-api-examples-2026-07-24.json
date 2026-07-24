@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "moonbot-api-examples-2026-07-24",
+  "source": {
+    "id": "moonbot-api-documentation",
+    "name": "Dofus Retro Wiki Public API — exemplos documentados",
+    "url": "https://github.com/Brizze0001/dofus-retro-wiki-api",
+    "origin": "Transcrição manual dos exemplos públicos da documentação; dados não conferidos dentro do jogo.",
+    "collectedAt": "2026-07-24",
+    "gameVersion": "1.29 (declarada pela fonte)",
+    "confidence": "low",
+    "verificationStatus": "unverified"
+  },
+  "data": {
+    "items": [
+      {
+        "id": "item:39",
+        "name": "Petite Amulette du Hibou",
+        "type": "Amuleto",
+        "slot": "Amuleto",
+        "level": 1,
+        "description": "Cette amulette augmente l'intelligence de son porteur.",
+        "isPet": false,
+        "effects": [
+          {
+            "id": "item-effect:39:intelligence",
+            "type": "intelligence",
+            "label": "Inteligência",
+            "value": {
+              "min": 2
+            },
+            "rawText": "+2 en intelligence",
+            "verificationStatus": "unverified"
+          }
+        ],
+        "conditions": [],
+        "recipe": {
+          "id": "recipe:item:39",
+          "ingredients": [
+            {
+              "resourceId": "resource:441",
+              "name": "Cuivre",
+              "quantity": 1
+            },
+            {
+              "resourceId": "resource:473",
+              "name": "Bois de Châtaignier",
+              "quantity": 1
+            }
+          ],
+          "verificationStatus": "unverified"
+        },
+        "dropAvailability": "unknown",
+        "recipeAvailability": "yes"
+      }
+    ],
+    "resources": [
+      {
+        "id": "resource:441",
+        "name": "Cuivre",
+        "type": "Material",
+        "category": "material",
+        "effects": [],
+        "dropAvailability": "unknown",
+        "recipeAvailability": "unknown",
+        "usedInRecipeIds": ["recipe:item:39"]
+      },
+      {
+        "id": "resource:473",
+        "name": "Bois de Châtaignier",
+        "type": "Material",
+        "category": "material",
+        "effects": [],
+        "dropAvailability": "unknown",
+        "recipeAvailability": "unknown",
+        "usedInRecipeIds": ["recipe:item:39"]
+      }
+    ],
+    "monsters": [
+      {
+        "id": "monster:37",
+        "name": "Craqueleur",
+        "family": "Desconhecida",
+        "level": {
+          "min": 1,
+          "max": 6
+        },
+        "locations": [],
+        "variations": [
+          {
+            "id": "monster-variation:37:1",
+            "label": "Grau 1",
+            "level": {
+              "min": 1
+            },
+            "characteristics": [
+              {
+                "id": "monster-characteristic:37:1:hp",
+                "type": "health-points",
+                "label": "Pontos de vida",
+                "value": {
+                  "min": 100
+                },
+                "rawText": "hp: 100",
+                "verificationStatus": "unverified"
+              },
+              {
+                "id": "monster-characteristic:37:1:ap",
+                "type": "action-points",
+                "label": "Pontos de ação",
+                "value": {
+                  "min": 5
+                },
+                "rawText": "ap: 5",
+                "verificationStatus": "unverified"
+              },
+              {
+                "id": "monster-characteristic:37:1:mp",
+                "type": "movement-points",
+                "label": "Pontos de movimento",
+                "value": {
+                  "min": 2
+                },
+                "rawText": "mp: 2",
+                "verificationStatus": "unverified"
+              }
+            ],
+            "resistances": [
+              {
+                "element": "Neutro",
+                "percentage": {
+                  "min": 0
+                },
+                "verificationStatus": "unverified"
+              },
+              {
+                "element": "Terra",
+                "percentage": {
+                  "min": 25
+                },
+                "verificationStatus": "unverified"
+              },
+              {
+                "element": "Fogo",
+                "percentage": {
+                  "min": -50
+                },
+                "verificationStatus": "unverified"
+              },
+              {
+                "element": "Água",
+                "percentage": {
+                  "min": 6
+                },
+                "verificationStatus": "unverified"
+              },
+              {
+                "element": "Ar",
+                "percentage": {
+                  "min": -12
+                },
+                "verificationStatus": "unverified"
+              }
+            ],
+            "attacks": [],
+            "drops": []
+          }
+        ]
+      }
+    ]
+  }
+}

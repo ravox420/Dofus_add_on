@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "es2022"],
+    "strict": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "react"
+  },
+  "imports": {
+    "react": "./react.ts",
+    "react/jsx-runtime": "./react-jsx-runtime.ts",
+    "@tauri-apps/plugin-sql": "../typecheck/stubs/tauri-plugin-sql.d.ts"
+  }
+}
